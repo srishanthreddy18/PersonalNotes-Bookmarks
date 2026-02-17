@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+
 export default function BookmarksPage() {
   const [bookmarks, setBookmarks] = useState([]);
   const [url, setUrl] = useState("");
@@ -11,7 +13,7 @@ export default function BookmarksPage() {
 
   const fetchBookmarks = async () => {
     try {
-      const res = await fetch("http://localhost:5000/api/bookmarks");
+      const res = await fetch(`${API_BASE}/api/bookmarks`);
       const data = await res.json();
       setBookmarks(data);
     } catch (err) {
@@ -28,7 +30,7 @@ export default function BookmarksPage() {
     setLoading(true);
 
     try {
-      await fetch("http://localhost:5000/api/bookmarks", {
+      await fetch(`${API_BASE}/api/bookmarks`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -50,7 +52,7 @@ export default function BookmarksPage() {
   };
 
   const deleteBookmark = async (id) => {
-    await fetch(`http://localhost:5000/api/bookmarks/${id}`, {
+    await fetch(`${API_BASE}/api/bookmarks/${id}`, {
       method: "DELETE",
     });
     fetchBookmarks();

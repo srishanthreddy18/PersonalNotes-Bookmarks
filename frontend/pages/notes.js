@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+
 export default function NotesPage() {
   const [notes, setNotes] = useState([]);
   const [title, setTitle] = useState("");
@@ -11,7 +13,7 @@ export default function NotesPage() {
 
   const fetchNotes = async () => {
     try {
-      const res = await fetch("http://localhost:5000/api/notes");
+      const res = await fetch(`${API_BASE}/api/notes`);
       const data = await res.json();
       setNotes(data);
     } catch (err) {
@@ -28,7 +30,7 @@ export default function NotesPage() {
     setLoading(true);
 
     try {
-      await fetch("http://localhost:5000/api/notes", {
+      await fetch(`${API_BASE}/api/notes`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -50,7 +52,7 @@ export default function NotesPage() {
   };
 
   const deleteNote = async (id) => {
-    await fetch(`http://localhost:5000/api/notes/${id}`, {
+    await fetch(`${API_BASE}/api/notes/${id}`, {
       method: "DELETE",
     });
     fetchNotes();
